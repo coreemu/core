@@ -182,6 +182,14 @@ class ConfigFrame(ttk.Notebook):
                 else:
                     option.value = "0"
             else:
+                if option.type in INT_TYPES or option.type == ConfigOptionType.FLOAT:
+                    number = float if option.type == ConfigOptionType.FLOAT else int
+                    try:
+                        number(config_value)
+                    except ValueError as err:
+                        raise ValueError(
+                            f"{option.label} value '{config_value}' is not a number"
+                        ) from err
                 if option.regex and not re.match(option.regex, config_value):
                     raise ValueError(
                         f"{option.label} value '{config_value}' "

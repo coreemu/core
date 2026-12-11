@@ -10,6 +10,8 @@ from typing import Any
 SMALLEST_SCALE: float = 0.5
 LARGEST_SCALE: float = 5.0
 HEX_REGEX: Pattern = re.compile("^([#]([0-9]|[a-f])+)$|^[#]$")
+# a sign typed before the digits of a signed number
+SIGNS: set[str] = {"-", "+"}
 
 
 class ValidationEntry(ttk.Entry):
@@ -54,7 +56,7 @@ class IntEntry(ValidationEntry):
     empty: str = "0"
 
     def is_valid(self, s: str) -> bool:
-        if not s:
+        if not s or s in SIGNS:
             return True
         try:
             int(s)
@@ -80,7 +82,7 @@ class FloatEntry(ValidationEntry):
     empty = "0.0"
 
     def is_valid(self, s: str) -> bool:
-        if not s:
+        if not s or s in SIGNS:
             return True
         try:
             float(s)
