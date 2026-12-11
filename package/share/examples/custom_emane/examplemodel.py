@@ -41,9 +41,7 @@ class ExampleModel(emanemodel.EmaneModel):
     name: str = "emane_example"
     mac_library: str = "rfpipemaclayer"
     mac_xml: str = "rfpipemaclayer.xml"
-    mac_defaults: dict[str, str] = {
-        "pcrcurveuri": "/usr/share/emane/xml/models/mac/rfpipe/rfpipepcr.xml"
-    }
+    mac_defaults: dict[str, str] = {}
     mac_config: list[Configuration] = []
     phy_library: Optional[str] = None
     phy_xml: str = "emanephy.xml"
@@ -65,6 +63,10 @@ class ExampleModel(emanemodel.EmaneModel):
         :return: nothing
         """
         cls._load_platform_config(emane_prefix)
+        # the reception curve is installed with emane, under its prefix
+        cls.mac_defaults["pcrcurveuri"] = str(
+            emane_prefix / "share/emane/xml/models/mac/rfpipe/rfpipepcr.xml"
+        )
         manifest_path = "share/emane/manifest"
         # load mac configuration
         mac_xml_path = emane_prefix / manifest_path / cls.mac_xml

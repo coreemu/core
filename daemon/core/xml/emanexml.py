@@ -7,6 +7,7 @@ from lxml import etree
 
 from core import utils
 from core.config import Configuration
+from core.emane import DEFAULT_EMANE_PREFIX
 from core.emane.nodes import EmaneNet
 from core.errors import CoreError
 from core.nodes.base import CoreNode, NodeBase
@@ -61,9 +62,9 @@ def create_node_file(
     :param file_name: name of file to create
     :return: nothing
     """
-    doctype = (
-        f'<!DOCTYPE {doc_name} SYSTEM "file:///usr/share/emane/dtd/{doc_name}.dtd">'
-    )
+    emane_prefix = Path(node.session.options.get("emane_prefix", DEFAULT_EMANE_PREFIX))
+    dtd_path = emane_prefix / "share/emane/dtd" / f"{doc_name}.dtd"
+    doctype = f'<!DOCTYPE {doc_name} SYSTEM "file://{dtd_path}">'
     xml_data = etree.tostring(
         xml_element, pretty_print=True, encoding="unicode", doctype=doctype
     )

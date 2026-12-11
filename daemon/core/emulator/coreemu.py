@@ -3,14 +3,13 @@ import os
 from pathlib import Path
 
 from core import utils
+from core.emane import DEFAULT_EMANE_PREFIX
 from core.emane.modelmanager import EmaneModelManager
 from core.emulator.session import Session
 from core.executables import get_requirements
 from core.services.manager import ServiceManager
 
 logger = logging.getLogger(__name__)
-
-DEFAULT_EMANE_PREFIX: str = "/usr"
 
 
 class CoreEmu:
