@@ -348,3 +348,18 @@ service, run the following commands.
 sudo systemctl enable core-daemon
 sudo systemctl start core-daemon
 ```
+
+### Open File Limit
+
+Each node holds open files for its control channel, its interfaces and its logs, and
+the EMANE link monitor holds a control port connection to each EMANE instance, so a
+large session can exceed the default limit of 1024 open files. The installed service
+raises the daemon's limit with `LimitNOFILE`. `sudo core-daemon` takes the limits
+configured for login sessions instead, which can be raised for root as below, taking
+effect from the next `sudo core-daemon`.
+
+```shell
+# /etc/security/limits.d/core.conf
+root soft nofile 1048576
+root hard nofile 1048576
+```
